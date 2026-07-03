@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#ocultar").click(function(){
+                $("h1").hide();
+                $("p#mostrar").html("da click para ver el titulo otra vez");
+                $("button").hide();
+            });
+
+            $("p#mostrar").click(function(){
+                $("h1").show();
+                $("button").show();
+            });
+
+            //$(".modificar").css("color","brown").css("fontStyle","italic");
+            $(".modificar").css({"color":"red", "fontSize": "2.0em", "fontWeight": "bold"}); //como objeto
+
+        });
+    </script>
+</head>
+<body>
+    <h1 id="texto">Ejemplo para mostrar como funciona JQuery</h1>
+    <button id="ocultar">oculatar</button>
+    <p id="mostrar"></p>
+    <h3 class="modificar">utiliza propiedad css</h3>
+</body>
+</html>

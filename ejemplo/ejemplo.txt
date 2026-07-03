@@ -1,0 +1,31 @@
+<!Doctype html>
+<html>
+<head>
+    <title>PAGINAWEB</title>
+    <link rel="icon" href="burro.jpg" sizes="16x16" type="imagen/jpg">
+</head>
+<body>
+
+    <header>CABECERA</header>
+    <nav>BARRA DE BUSQUEDA</nav>
+    <main>
+
+        <h1>SOY MENCHO WEY, SOY MENCHO WEY</h1>
+        <P>JAJJJAAJAJA LOL XDDDDDD AQUI MR PAJAS777</P>
+        <img src="bob.jpg" alt="bob cholo" title="bob cholo" style="float:left">
+        <img src="looneytones.jpg" alt="bob cholo" title="bob cholo" style="float:right">
+
+        <h1 style="text-align: center;">Estructura de una pagina web</h1>
+        <nav>
+            
+        </nav>
+
+
+    </main>
+
+
+
+
+
+</body>
+</html>

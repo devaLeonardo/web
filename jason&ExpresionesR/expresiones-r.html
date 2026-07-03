@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" id="datos">
+        <label for="correo">correo</label>
+        <input type="text" name="correo" id="correo" placeholder="ingresa tu correo coreo"><br>
+        <label for="resultado">muestro el arroba</label>
+        <input type="text" name="resultado" id="resultado"><br>
+        <label for="boleta">boleta</label>
+        <input type="text" name="boleta" id="boleta" placeholder="ingresa tu boleta"><br>
+         <input type="text" name="Boleta" id="Boleta"><br>
+        <input type="button" value="verificar" onclick="boleta()"><br>
+
+    </form>
+
+
+</body>
+</html>
+
+
+<script type="text/javascript">
+    function arrob(){
+        var txt= document.forms.datos.correo.value;
+        var resultado= txt.match(/@/);
+        if(resultado== '@'){
+            document.forms.datos.resultado.value = "tu correo es correcto";
+        }else{
+            document.forms.datos.resultado.value = "tu correo no  es correcto";
+        }
+    }
+
+    function boleta(){
+        var boleta = document.forms.datos.boleta.value;
+        var resultado = /\b {10}$/;//el simbolo $ significa final de la cadena 
+        document.forms.datos.Boleta.value= resultado.test(a);
+        if(resultado.test(a) == false){
+            document.forms.datos.Boleta.value = "ta mal";
+        }else{
+            document.forms.datos.Boleta.value = "ta bien";
+
+        }
+    }
+</script>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practica 2</title>
+  </head>
+  <body>
+    <div style="width: 30%; margin: 0 auto">
+        <h1 style="text-align: center;">Registros de datos generales</h1>
+        <h2 style="text-align: center;">Alumnos de Nuevo Ingreso</h2>
+        <h2 style="text-align: center;">(Agosto 2026)</h2>
+      <form name="Registro" action="res.html" method="get">
+        <fieldset>
+          <legend>Datos Personales</legend>
+          <label for="boleta">Número de boleta:</label><br />
+          <input
+            type="text"
+            id="boleta"
+            name="boleta"
+            pattern="[0-9]{10}"
+            required
+          /><br />
+          <label for="nombre">Nombre:</label><br />
+          <input type="text" id="nombre" name="nombre" required /><br />
+          <label for="paterno">Apellido Paterno:</label><br />
+          <input type="text" id="paterno" name="paterno" required /><br />
+          <label for="materno">Apellido Materno:</label><br />
+          <input type="text" id="materno" name="materno" required /><br />
+          <label for="fechanac">Fecha de nacimiento</label><br />
+          <input
+            type="date"
+            id="fechanac"
+            name="fechanac"
+            min="2008-01-01"
+            max="20-12-31"
+            required
+          />
+          <br />
+          <label for="genero">Género:</label><br />
+          <input type="radio" name="genero" id="genero" /> Femenino
+          <input type="radio" name="genero" id="genero" /> Masculino
+          <br />
+        </fieldset>
+
+        <fieldset>
+          <legend>Contacto</legend>
+
+          <label for="CalleNum">Calle y número:</label><br />
+          <input
+            type="text"
+            id="CalleNum"
+            name="CalleNum"
+            placeholder="Ingrese el nombre de su calle"
+            required
+            style="width: 200px"
+          />
+
+          <br /><br />
+
+          <label for="Colonia">Colonia:</label><br />
+          <input
+            type="text"
+            id="Colonia"
+            name="Colonia"
+            placeholder="Ingrese el nombre de su colonia"
+            required
+            style="width: 200px"
+          />
+          <br /><br />
+
+          <label for="alcaldia">Alcaldia:</label>
+          <select id="alcaldia" name="alcaldia">
+            <option value="--">Selecciona una opcion</option>
+            <option value="AlvaroObregon">Álvaro Obregón</option>
+            <option value="BenitoJuarez">Benito Juarez</option>
+            <option value="Coyoacán">Coyoacán</option>
+            <option value="Cuajimalpa">Cuajimalpa</option>
+            <option value="Cuauhtémoc">Cuauhtémoc</option>
+            <option value="Gustavo">Gustavo A. Madero</option>
+            <option value="Iztacalco">Iztacalco</option>
+            <option value="Iztapalapa">Iztapalapa</option>
+            <option value="La">La Magdalena Contreras</option>
+            <option value="Miguel">Miguel Hidalgo</option>
+            <option value="Milpa">Milpa Alta</option>
+            <option value="Tlahuac">Tláhuac</option>
+            <option value="Tlalpan">Tlalpan</option>
+            <option value="Venustiano">Venustiano Carranza</option>
+            <option value="Xochimilco">Xochimilco</option></select
+          ><br /><br />
+
+          <label for="CodigoPostal">Codigo Postal:</label><br />
+          <input
+            type="text"
+            id="CodigoPostal"
+            name="CodigoPostal"
+            placeholder="Ingrese su codigo postal"
+            pattern="[0-9]{5}"
+            required
+            style="width: 200px"
+            maxlength="5"
+            minlength="1"
+          />
+          <br /><br />
+
+          <label for="TelCel">Telefono o Celular:</label><br />
+          <input
+            type="tel"
+            id="TelCel"
+            name="TelCel"
+            placeholder="Ingrese su telefono o celular"
+            pattern="[0-9]{10}"
+            required
+            style="width: 200px"
+            maxlength="10"
+            minlength="10"
+          />
+          <br /><br />
+
+          <label for="email">Correo Electronico:</label><br />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Ingrese su correo electronico"
+            required
+            style="width: 200px"
+            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+          />
+        </fieldset>
+<fieldset>
+            <legend>Procedencia</legend>
+        <form name="procedencia" action="" method="get">
+            <label for="escuela">Escuela de procedencia</label>
+            <select name="listaCecyts" id="escuela">
+                <option value="cecyt1">Cecyt No.1 Gonzalo Vaquez Vela</option>
+                <option value="cecyt2">Cecyt No.2 Miguel Bernard</option>
+                <option value="cecyt3">Cecyt No.3 Estanislao Ramirez Ruíz</option>
+                <option value="cecyt4">Cecyt No.4 Lázaro Cárdenas</option>
+                <option value="cecyt5">Cecyt No.5 Benito Juárez</option>
+                <option value="cecyt6">Cecyt No.6 Miguel Othon de Mendizábal</option>
+                <option value="cecyt7">Cecyt No.7 Cuauhtémoc</option>
+                <option value="cecyt8">Cecyt No.8 Narciso Bassols</option>
+                <option value="cecyt9">Cecyt No.9 Juan de Dios Bátiz</option>
+                <option value="cecyt10">Cecyt No.10 Carlos Vallejo Márquez</option>
+                <option value="cecyt11">Cecyt No.11 Wilfrido Massieu</option>
+                <option value="cecyt12">Cecyt No.12 José María Morelos</option>
+                <option value="cecyt13">Cecyt No.13 Ricardo Flores Magón</option>
+                <option value="cecyt14">Cecyt No.14 Luis Enrique Erro</option>
+                <option value="cecyt15">Cecyt No.15 Diódoro Antúnez Echegaray</option>
+                <option value="cecyt16">Cecyt No.16 Hidalgo</option>
+                <option value="cecyt17">Cecyt No.17 León, Guanajuato</option>
+                <option value="cecyt18">Cecyt No.18 Zacatecas</option>
+                <option value="cecyt19">Cecyt No.19 Leona Vicario</option>
+                <option value="cecyt20">Cecyt No.20 Natalia Serdán Alatriste</option>
+                <option value="cet1">Cet No.1 Walter Cross Buchanan</option>
+                <option value="otro">Otro</option>
+            </select><br><br>
+            <label for="nombreEscuela">Nombre de la escuela</label>
+            <input type="text" id="nombreEscuela"><br><br>
+            <label for="estados">Entidad federativa de procedencia</label>
+            <select name="listaEstados" id="estados">
+                <option value="1">Aguascalientes</option>
+                <option value="2">Baja California</option>
+                <option value="3">Baja California Sur</option>
+                <option value="4">Campeche</option>
+                <option value="5">Chiapas</option>
+                <option value="6">Chihuahua</option>
+                <option value="7">Ciudad de México</option>
+                <option value="8">Coahuila</option>
+                <option value="9">Colima</option>
+                <option value="10">Durango</option>
+                <option value="11">Estado de México</option>
+                <option value="12">Guanajuato</option>
+                <option value="13">Guerrero</option>
+                <option value="14">Hidalgo</option>
+                <option value="15">Jalisco</option>
+                <option value="16">Michoacán</option>
+                <option value="17">Morelos</option>
+                <option value="18">Nayarit</option>
+                <option value="19">Nuevo León</option>
+                <option value="20">Oaxaca</option>
+                <option value="21">Puebla</option>
+                <option value="22">Querétaro</option>
+                <option value="23">Quintana Roo</option>
+                <option value="24">San Luis Potosí</option>
+                <option value="25">Sinaloa</option>
+                <option value="26">Sonora</option>
+                <option value="27">Tabasco</option>
+                <option value="28">Tamaulipas</option>
+                <option value="29">Tlaxcala</option>
+                <option value="30">Veracruz</option>
+                <option value="31">Yucatán</option>
+                <option value="32">Zacatecas</option>
+            </select><br><br>
+            <label for="promedio">Promedio</label>
+            <input type="text" id="promedio" pattern="[6-10]+(\.[0-9]{1,2})" maxlength="3"><br><br>
+            <label for="escom">Escom fue...</label><br><br>
+            <input type="checkbox" name="op1" id="opcion1">Maravillosa
+            <input type="checkbox" name="op2" id="opcion2">Mala
+            <input type="checkbox" name="op3" id="opcion3">Pésima
+            <input type="checkbox" name="op4" id="opcion4">Mi mejor etapa
+        </fieldset>
+        <br /><br />
+        <input type="submit" value="Enviar" />
+        <button type="reset">Limpiar</button>
+      </form>
+    </div>
+  </body>
+</html>

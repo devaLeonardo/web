@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      article h1::before {
+        content: "📄 ";
+        font-size: 1.5em;
+      }
+
+      article h1::after {
+        content: " ✨";
+        font-size: 1.5em;
+      }
+
+      article p::first-line {
+        font-weight: bold;
+        color: blue;
+      }
+
+      article p::first-letter {
+        font-size: 2em;
+        color: red;
+        float: left;
+        margin-right: 0.1em;
+      }
+
+      ::selection {
+        background-color: yellow;
+        color: black;
+      }
+
+      input::placeholder {
+        color: gray;
+        font-style: italic;
+      }
+
+      ul li::marker {
+        color: green;
+        font-size: 1.5em;
+      }
+    </style>
+  </head>
+  <body>
+    <article>
+      <h1>Ejemplo de un articulo</h1>
+
+      <p>
+        Este es un ejemplo de parrafo. Aqui se muestran varios pseudoElementos.
+        Observa como la primera linea y la primer letra tienen diferentes
+        estilos.
+      </p>
+      <ul>
+        <li>Elemento 1</li>
+        <li>Elemento 2</li>
+        <li>Elemento 3</li>
+      </ul>
+
+      <input type="text" placeholder="Hola raul">
+    </article>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(()=>{
+            $("#login").on("submit",(ev)=>{
+                ev.preventDefault();
+                let correoE = $("#correo").val(); 
+                let contra = $("#contra").val();
+                //alert("hola tu correo es: " + correoE);
+                $.ajax({
+                    url: "recuperarDatos.php",
+                    method: "POST",
+                    cache: false,
+                    data: $("#login").serialize(), //trae todos los datos del formulario
+                    success: (respuestaAX)=>{
+                        //alert(respuestaAX);
+                        $("#resultado").text(respuestaAX);
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Iniciar sesión</h1>
+    <p id="resultado"></p>
+    <form id="login" method="post" >
+        <label for="correo">Correo electronico</label>
+        <input type="email" name="correo" id="correo"><br>
+        <label for="contra">Contraseña</label>
+        <input type="password" name="contra" id="contra"><br>
+        <button type="submit">Entrar</button>
+    </form>
+</body>
+</html>

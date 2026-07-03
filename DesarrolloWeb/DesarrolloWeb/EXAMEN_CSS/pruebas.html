@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tipos de Selectores - Basado en Presentación</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #f4f4f4;
+      }
+      .caja {
+        background: white;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+      }
+      .explicacion {
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+
+      /* =========================================
+           1. SELECTORES SIMPLES
+           Seleccionan elementos basados en el nombre, id o clase
+           ========================================= */
+      h2 {
+        font-style: italic;
+      } /* Afecta a todos los elementos h2 */
+
+      span {
+        font-size: 15px;
+      } /* Elementos con nombres diferentes separados por coma */
+
+      #mitexto {
+        font-size: 24px;
+        color: darkblue;
+      } /* Atributo id (precedido por #) */
+
+      .mitexto {
+        font-size: 24px;
+        color: darkgreen;
+      } /* Atributo class (precedido por .) */
+
+      .negrita {
+        font-weight: bold;
+      } /* Múltiples clases combinadas */
+      .italica {
+        font-style: italic;
+      }
+
+      /* =========================================
+           2. SELECTORES DE DESCENDENCIA O COMBINADOR
+           Afectan elementos dentro de otros elementos
+           ========================================= */
+      /* Descendencia (separados por espacio) */
+      main p {
+        font-size: 24px;
+        color: purple;
+      }
+
+      /* Hijo directo (carácter >) */
+      section > p {
+        font-size: 20px;
+        color: orange;
+      }
+
+      /* Precedido por / Hermano adyacente (carácter +) */
+      h1 + p {
+        font-size: 24px;
+        background-color: yellow;
+      }
+
+      /* A continuación / Hermano general (carácter ~) */
+      p ~ p {
+        font-size: 20px;
+        border-left: 4px solid red;
+        padding-left: 10px;
+      }
+
+      /* =========================================
+           3. SELECTORES PSEUDO-CLASE[cite: 11, 12]
+           Selecciona los elementos basados en un cierto estado
+           ========================================= */
+      /* :hover (coloca el cursor sobre un elemento) */
+      button:hover {
+        background-color: #0056b3;
+        color: white;
+      }
+
+      /* :focus (cuando un elemento recibe el foco) */
+      button:focus {
+        outline: none;
+        box-shadow: 5px 5px 10px rgba(226, 5, 97, 0.8);
+      }
+
+      /* :active (cuando un elemento está siendo presionado) */
+      button:active {
+        background-color: red !important;
+        transform: scale(0.98);
+      }
+
+      /* :checked (elementos de formulario cuando están marcados) */
+      input[type="checkbox"]:checked {
+        box-shadow: 0 0 5px green;
+      }
+      input[type="checkbox"]:checked + label {
+        color: #28a745;
+        font-weight: bold;
+      }
+
+      /* =========================================
+           4. SELECTORES PSEUDO-ELEMENTOS[cite: 1, 11]
+           Diseñan una parte del elemento (Sintaxis con ::)
+           ========================================= */
+      .pseudo-parrafo::first-line {
+        font-weight: bold;
+        color: blue;
+      }
+      .pseudo-parrafo::first-letter {
+        font-size: 2em;
+        color: red;
+        float: left;
+        margin-right: 0.1em;
+      }
+
+      /* =========================================
+           5. SELECTORES DE ATRIBUTO
+           Basados en un atributo o valor del atributo
+           ========================================= */
+      /* Atributo simple */
+      ol[type] {
+        color: red;
+      }
+
+      /* Valor exacto */
+      ol[type="A"] {
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      /* Combinaciones con = para realizar una selección más específica (agregué un pequeño marco para que se vea claro el img roto) */
+      img {
+        display: inline-block;
+        margin: 10px;
+        width: 100px;
+        height: 50px;
+        border: 1px solid #ccc;
+        text-align: center;
+        line-height: 50px;
+        background: #eee;
+      }
+
+      img[alt~="la"] {
+        transform: rotate(30deg);
+        border-color: green;
+      } /* Incluye la palabra "la" */
+      img[alt^="ma"] {
+        transform: rotate(60deg);
+        border-color: blue;
+      } /* Comienza en "ma" */
+      img[alt$="mi"] {
+        transform: rotate(-30deg);
+        border-color: red;
+      } /* Termina en "mi" (lo puse negativo para que no se superponga con el otro) */
+      img[title*="mi"] {
+        font-size: 20px;
+        background-color: yellow;
+      } /* Contiene la cadena "mi" */
+    </style>
+  </head>
+  <body>
+    <h1>Ejemplos Prácticos de CSS</h1>
+
+    <div class="caja">
+      <h2>1. Simples</h2>
+      <p class="explicacion">
+        Seleccionan elementos basados en el nombre, id o clase[cite: 11].
+      </p>
+
+      <span>Este texto es un elemento simple (span).</span>
+      <div id="mitexto">
+        Este texto es modificado por el atributo id (#mitexto).
+      </div>
+      <div class="mitexto">
+        Este texto es modificado por el atributo class (.mitexto).
+      </div>
+      <div class="negrita italica">
+        A un mismo elemento se le pueden asignar varias clases separadas por un
+        espacio (class="negrita italica").
+      </div>
+    </div>
+
+    <div class="caja">
+      <h2>2. Descendencia o Combinador</h2>
+      <p class="explicacion">
+        Afectan a elementos dentro de otros elementos (relación
+        específica)[cite: 11].
+      </p>
+
+      <main>
+        <p>
+          Soy un párrafo descendiente de main (afectado por
+          <strong>main p</strong>).
+        </p>
+        <section>
+          <p>
+            Soy un párrafo hijo directo de section (afectado por
+            <strong>section > p</strong>).
+          </p>
+          <div>
+            <p>
+              Soy un párrafo dentro de section, pero NO soy hijo directo, por lo
+              que mantengo el color de main p.
+            </p>
+          </div>
+        </section>
+      </main>
+      <hr />
+      <h1>Soy un H1</h1>
+      <p>
+        Soy un párrafo inmediatamente precedido por el H1 (afectado por
+        <strong>h1 + p</strong>).
+      </p>
+      <p>
+        Soy un párrafo a continuación de otro párrafo (afectado por
+        <strong>p ~ p</strong>).
+      </p>
+      <div>
+        <h6>Soy un H6</h6>
+        <p>
+          Soy un párrafo a continuación de otro párrafo (Sin ser afectado por p
+          ~ p porque no tengo un hermano anterior que sea un párrafo).
+        </p>
+      </div>
+    </div>
+
+    <div class="caja">
+      <h2>3. Pseudo-clase</h2>
+      <p class="explicacion">
+        Seleccionan elementos en función de un determinado estado[cite: 11, 12].
+      </p>
+
+      <button>Haz clic aquí (Pruébame)</button>
+      <p class="explicacion">
+        Pasa el cursor por el botón (<strong>:hover</strong>), usa la tecla Tab
+        para enfocarlo (<strong>:focus</strong>), o presiónalo
+        (<strong>:active</strong>).
+      </p>
+
+      <br /><br />
+      <input type="checkbox" id="terminos" />
+      <label for="terminos"
+        >Acepto los términos y condiciones (<strong>:checked</strong>)</label
+      >
+    </div>
+
+    <div class="caja">
+      <h2>4. Pseudo-elementos</h2>
+      <p class="explicacion">
+        Seleccionan y diseñan una parte del elemento[cite: 11].
+      </p>
+
+      <p class="pseudo-parrafo">
+        Este es un ejemplo de párrafo. Aquí se muestran varios pseudo-elementos.
+        Observa como la primera línea (::first-line) y la primer letra
+        (::first-letter) tienen diferentes estilos automáticamente.
+      </p>
+    </div>
+
+    <div class="caja">
+      <h2>5. De atributo</h2>
+      <p class="explicacion">
+        Seleccionan elementos basados en un atributo o valor del atributo[cite:
+        11].
+      </p>
+
+      <p>Lista con atributo [type]:</p>
+      <ol type="1">
+        <li>Solo me afecta el color rojo (ol[type])</li>
+      </ol>
+
+      <p>Lista con atributo y valor exacto [type="A"]:</p>
+      <ol type="A">
+        <li>Me afecta el color rojo Y el tamaño 20px (ol[type="A"])</li>
+      </ol>
+
+      <p>
+        Imágenes con combinaciones del carácter "=" (se usan textos alternativos
+        para que veas la rotación):
+      </p>
+      <!-- img[alt~="la"] -->
+      <img src="error.png" alt="la mascota" title="Imagen 1" />
+      <!-- img[alt^="ma"] -->
+      <img src="error.png" alt="mascota" title="Imagen 2" />
+      <!-- img[alt$="mi"] -->
+      <img src="error.png" alt="sunami" title="Imagen 3" />
+      <!-- img[title*="mi"] -->
+      <img src="error.png" alt="auto" title="textomicoche" />
+    </div>
+  </body>
+</html>

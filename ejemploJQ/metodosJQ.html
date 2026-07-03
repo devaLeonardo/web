@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#texto").click(function(){
+                alert("hola mi texto es: "+ $("#mensaje").text());
+            });
+
+            $("#codigo").click(function(){
+                alert("hola mi texto es: "+ $("#mensaje").html());
+            });
+
+        });
+    </script>
+</head>
+<body>
+    <h2 id="mensaje">utilizar los metodos de JQuery</h2>
+    <button id="texto">ver texto</button>
+    <button id="codigo">ver texto</button>
+</body>
+</html>

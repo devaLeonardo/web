@@ -1,0 +1,13 @@
+strong{
+    color: red;
+}
+
+section{
+    font-size: 30px;
+    background-color: #333;
+    color: white;
+}
+
+section p{
+    font-size: 20px;
+}

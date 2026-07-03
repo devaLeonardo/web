@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script >
+        var imagen1 = new Image();
+        imagen1.src = "tuntunV.png";
+
+        var imagen2 = new Image();
+        imagen2.src = "tun.png";
+
+        let i = 1;
+
+        function cambiarimagen() {
+            let elementoImg = document.querySelector('img');
+            
+            if (i == 1) {
+                elementoImg.src = imagen2.src;
+                i = 2;
+            } else {
+                elementoImg.src = imagen1.src;
+                i = 1;
+            }
+        }
+    </script>
+</head>
+<body>
+    <p><img src="tuntunV.png" alt="tun" id="tun" width="200" 
+             onmouseover="cambiarimagen()" 
+             onmouseout="cambiarimagen()"></p>
+             <h1 id="demo">Es es un encabezado</h1>
+             <p>este es un parrafo</p>
+             <script>document.getElementById("demo").innerHTML="holachavales"</script>
+             <script>document.getElementsByTagName("p")[1].innerHTML="Cambie el texto del parrafo"</script>
+</body>
+</html>

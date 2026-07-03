@@ -1,0 +1,53 @@
+*{
+    width: 80%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+table{
+    border-style: solid;
+    border-width: 2px;
+    border-color: black;
+    text-align: center;
+    color: black;
+}
+
+td{
+    border-width: 1px;
+    border-color: #750946;
+    border-style: dotted;
+    padding: 5px;
+}
+
+th{
+    background-color: #750946;
+    color: white ;
+    padding: 5px;
+}
+
+#fondo{
+    background-color: f4;
+}
+
+.hora{
+color: #750946;
+font-weight: bold;
+}
+
+.libre{
+    background-color: #636569;
+}
+
+h1{
+    color: #750946;
+}
+
+h2{
+    color: #636569;
+}
+
+.espacio{
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <!-- El viewport establece el nivel del zoom inicial y permite a los diseñadores tener el control de la ventana gráfica -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media Query y Grid View</title>
+    
+    <style>
+        /* =========================================
+           CONFIGURACIÓN BASE
+           Asegura que todos los elementos incluyan el relleno y el borde en el tamaño declarado.
+           ========================================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.4s ease; /* Transición suave para notar el cambio */
+        }
+
+        .explicacion {
+            background-color: #eee;
+            padding: 10px;
+            border-left: 5px solid gray;
+            margin-bottom: 20px;
+        }
+
+        /* =========================================
+           1. MEDIA QUERY (Basado en mq.css)[cite: 5, 6]
+           ========================================= */
+        .caja-ejemplo-mq {
+            padding: 20px;
+            border: 2px solid #333;
+            margin-bottom: 30px;
+        }
+
+        /* Regla condicional: Si el ancho de la ventana es menor o igual a 700px[cite: 6] */
+        @media only screen and (max-width: 700px) {
+            body {
+                background-color: black;
+                color: black;
+            }
+            
+            .parrafo-mq {
+                color: royalblue;
+                font-size: 15px;
+                text-align: center;
+            }
+        }
+
+        /* =========================================
+           2. GRID VIEW / LAYOUT (Basado en layout.css)[cite: 7, 8, 12]
+           División en 12 columnas (100% / 12 = 8.33%)
+           ========================================= */
+        #contenedor {
+            width: 90%;
+            font-size: 20px;
+            margin: 0 auto;
+            background-color: white;
+            color: black;
+            border: 1px solid #ccc;
+            padding: 15px;
+        }
+
+        /* Restaura el flujo normal y evita desbordamientos de elementos flotantes[cite: 12] */
+        .fila::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        /* Por defecto (Diseño móvil): Las columnas flotan pero ocupan el 100% del ancho */
+        [class*="col-"] {
+            float: left;
+            padding: 15px;
+            width: 100%;
+            border: 1px dashed #999; /* Borde punteado para distinguir visualmente las cajas */
+        }
+
+        /* Regla condicional: Cuando la pantalla sea de 800px o más, aplica las fracciones[cite: 8] */
+        @media only screen and (min-width: 800px) {
+            body {
+                background-color: darkblue;
+                color: rgb(0, 4, 255);
+            }
+
+            .parrafo-grid {
+                font-style: italic;
+                text-align: center;
+            }
+
+            /* Declaración de las 12 columnas[cite: 8] */
+            .col-1 { width: 8.33%; }
+            .col-2 { width: 16.66%; }
+            .col-3 { width: 25%; }
+            .col-4 { width: 33.33%; }
+            .col-5 { width: 41.66%; }
+            .col-6 { width: 50%; }
+            .col-7 { width: 58.33%; }
+            .col-8 { width: 66.66%; }
+            .col-9 { width: 75%; }
+            .col-10 { width: 83.33%; }
+            .col-11 { width: 91.66%; }
+            .col-12 { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="explicacion">
+        <h2 style="color: black;">Instrucciones de Uso</h2>
+        <p style="color: black;">
+            Redimensiona la ventana de tu navegador. 
+            <ul>
+                <li>Si la reduces por debajo de 700px, el fondo se volverá <strong>negro</strong> y el texto azul[cite: 6].</li>
+                <li>Si la amplías a más de 800px, el fondo se volverá <strong>azul oscuro</strong> (darkblue) y las columnas del Grid se colocarán una junto a otra según sus porcentajes[cite: 8].</li>
+            </ul>
+        </p>
+    </div>
+
+    <!-- SECCIÓN 1: Media Query -->
+    <div class="caja-ejemplo-mq">
+        <h1 style="color: chocolate;">EJEMPLO DE LAS MEDIAS QUERIES</h1>
+        <p class="parrafo-mq">
+            Esto es un ejemplo de media query que cambiaría de background-color si el ancho de la ventana es menor de 700px[cite: 5, 6].
+        </p>
+    </div>
+
+    <!-- SECCIÓN 2: Grid Layout -->
+    <div id="contenedor">
+        <h1>Uso de media query y grid layout</h1>
+        
+        <!-- Fila dividida en dos columnas iguales (50% y 50%)[cite: 7, 8] -->
+        <div class="fila">
+            <div class="col-6">
+                <p class="parrafo-grid">
+                    <strong>Col-6 (50%)</strong><br>
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Delectus qui consectetur aliquam pariatur exercitationem.
+                </p>
+            </div>
+            <div class="col-6">
+                <p class="parrafo-grid">
+                    <strong>Col-6 (50%)</strong><br>
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptate et placeat repudiandae atque quisquam nisi.
+                </p>
+            </div>
+        </div>
+
+        <!-- Fila dividida en columnas asimétricas (33.33% y 66.66%)[cite: 8] -->
+        <div class="fila">
+            <div class="col-4">
+                <p class="parrafo-grid" style="background-color: #ddd;">
+                    <strong>Col-4 (33.33%)</strong>
+                </p>
+            </div>
+            <div class="col-8">
+                <p class="parrafo-grid" style="background-color: #eee;">
+                    <strong>Col-8 (66.66%)</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categoria de estilos</title>
+
+    <style>
+      #contenedor {
+        width: 80%;
+        background-color: #808080;
+        margin: 0 auto;
+      }
+
+      h1 {
+        color: darkblue;
+        text-align: center;
+      }
+
+      nav {
+        width: 70%;
+        text-align: center;
+        background-color: black;
+        color: white;
+        border-radius: 5px;
+        padding: 10px;
+        margin: 0 auto;
+      }
+
+      li {
+        padding-bottom: 300px;
+      }
+
+      div p {
+        font-size: 24px;
+      }
+
+      section > p {
+        color: orange;
+      }
+
+      h1 + h3 {
+        text-decoration: underline;
+      }
+
+      a:link {
+        color: white;
+        text-decoration: none;
+      }
+
+      a:visited {
+        color: #808080;
+      }
+
+      a:hover {
+        color: aqua;
+      }
+
+      a:active {
+        color: orange;
+      }
+
+      /* p:hover {
+        width: 200px;
+        background-color: black;
+        color: pink;
+      } */
+
+      div#angel:hover{
+        width: 200px;
+        background-color: black;
+        color: pink;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="contenedor">
+      <main>
+        <header>
+          <h3>Hola</h3>
+          <h1 class="Titulo">Tipos de selectores</h1>
+          <h3>hola 2</h3>
+          <nav>
+            <a href="#simples"> Simples</a> |
+            <a href="#combinador">Combinador</a>|
+            <a href="#pseudoClase">Pseudo-clase</a>|
+            <a href="#pseudoElementos">Pseudo-elementos</a>|<a href="#atributo"
+              >De atributo</a
+            >
+          </nav>
+        </header>
+        <section>
+          <ol>
+            <li id="simples"><strong>Simples:</strong>Seleccionan elementos</li>
+            <li id="combinador">
+              <strong>Combinador:</strong>Seleccionan elementos en función
+            </li>
+            <li id="pseudoClase"><strong>Pseudo-clase:</strong></li>
+            <li id="pseudoElementos"><strong>Pseudo-elementos:</strong></li>
+            <li id="atributo"><strong>De atributo:</strong></li>
+          </ol>
+          <div>
+            <p>Este es un ejemplo de un selector de descendencia</p>
+            <section><p>Hola otra vez</p></section>
+            <p>Hola por segunda vez</p>
+          </div>
+        </section>
+        <div id="angel">
+          <p>Haz clic sobre mi</p>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
